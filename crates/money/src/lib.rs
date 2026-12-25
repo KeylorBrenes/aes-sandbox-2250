@@ -7,9 +7,34 @@ pub fn percent(cents: i64, rate: i64) -> i64 {
     hundredths / 100 + hundredths % 100 / 50
 }
 
+/// Un importe en céntimos con dos decimales, como `10.50` o `-0.05`.
+pub fn format_cents(cents: i64) -> String {
+    let sign = if cents < 0 { "-" } else { "" };
+    let absolute = cents.unsigned_abs();
+    format!("{sign}{}.{:02}", absolute / 100, absolute % 100)
+}
+
 #[cfg(test)]
 mod tests {
-    use super::percent;
+    use super::{format_cents, percent};
+
+    #[test]
+    fn muestra_dos_decimales_con_signo() {
+        assert_eq!(format_cents(1050), "10.50");
+        assert_eq!(format_cents(5), "0.05");
+        assert_eq!(format_cents(0), "0.00");
+        assert_eq!(format_cents(-5), "-0.05");
+        assert_eq!(format_cents(-1050), "-10.50");
+    }
+
+    #[test]
+    fn el_texto_conserva_el_importe() {
+        for cents in (-1000..=1000).chain([i64::MIN, i64::MAX]) {
+            let shown = format_cents(cents);
+            assert_eq!(shown.find('.'), Some(shown.len() - 3), "{shown}");
+            assert_eq!(shown.replace('.', "").parse(), Ok(cents), "{shown}");
+        }
+    }
 
     #[test]
     fn exact_percentage() {
