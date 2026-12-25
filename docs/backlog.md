@@ -2,4 +2,4 @@
 
 | ID | Título | Pista | Severidad | Status |
 |---|---|---|---|---|
-| BUG-001 | El porcentaje no redondea al céntimo más cercano | T1 | Medium | Draft |
+| CH-001 | Redondear los porcentajes y mostrar los importes | T1 | Medium | Draft |
